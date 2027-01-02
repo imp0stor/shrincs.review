@@ -1,0 +1,9 @@
+== Defect 1: parts.py L16+L19-20 indexes cores[k] with no bound ==
+  8 physical cores, PARTS=8  -> no error
+  8 physical cores, PARTS=9  -> IndexError: list index out of range
+  4 physical cores, PARTS=5  -> IndexError: list index out of range
+
+== Defect 2: parts.py L28 ranks search ratios lexicographically ==
+  ratios=[2.1, 10.5]    lex-min=10.5000 /d/p1    numeric-min=2.1000 /d/p0     MISMATCH
+  ratios=[9.0, 10.5]    lex-min=10.5000 /d/p1    numeric-min=9.0000 /d/p0     MISMATCH
+  ratios=[0.5, 2.1]     lex-min=0.5000 /d/p0     numeric-min=0.5000 /d/p0     ok
